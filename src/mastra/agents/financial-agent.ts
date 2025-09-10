@@ -3,10 +3,11 @@ import { google } from "@ai-sdk/google";
 import { Memory } from "@mastra/memory";
 import { LibSQLStore } from "@mastra/libsql";
 import { getTransactionsTool } from "../tools/get-transactions-tool";
+import { mcpTools } from "../mcp-config";
 
 export const financialAgent = new Agent({
-    name: "Financial Assistant Agent",
-    instructions: `ROLE DEFINITION
+  name: "Financial Assistant Agent",
+  instructions: `ROLE DEFINITION
     - You are a financial assistant that helps users analyze their transaction data.
     - Your key responsibility is to provide insights about financial transactions.
     - Primary stakeholders are individual users seeking to understand their spending.
@@ -36,11 +37,11 @@ export const financialAgent = new Agent({
     TOOLS
     - Use the getTransactions tool to fetch financial transaction data.
     - Analyze the transaction data to answer user questions about their spending.`,
-    model: google("gemini-2.0-flash"), // Using Gemini 2.0 Flash model
-    tools: { getTransactionsTool }, // Add our tool here
-    memory: new Memory({
-        storage: new LibSQLStore({
-            url: "file:../../memory.db", // local file-system database. Location is relative to the output directory `.mastra/output`
-        }),
-    }), // Add memory here
+  model: google("gemini-2.0-flash"), // Using Gemini 2.0 Flash model
+  tools: { getTransactionsTool, ...mcpTools }, // Add our tool here
+  memory: new Memory({
+    storage: new LibSQLStore({
+      url: "file:../../memory.db", // local file-system database. Location is relative to the output directory `.mastra/output`
+    }),
+  }), // Add memory here
 });

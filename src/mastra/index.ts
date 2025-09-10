@@ -5,10 +5,14 @@ import { LibSQLStore } from '@mastra/libsql';
 import { weatherWorkflow } from './workflows/weather-workflow';
 import { weatherAgent } from './agents/weather-agent';
 import { financialAgent } from './agents/financial-agent';
+import { linkedinAgent } from './agents/linkedin-agent';
+import { basicMemoryAgent } from './agents/basic-memory-agent';
+import { memoryMasterAgent } from './agents/memory-agent';
+import { learningAssistantAgent } from './agents/learning-assistant';
 
 export const mastra = new Mastra({
   workflows: { weatherWorkflow },
-  agents: { weatherAgent, financialAgent },
+  agents: { weatherAgent, financialAgent, linkedinAgent, basicMemoryAgent, memoryMasterAgent, learningAssistantAgent },
   storage: new LibSQLStore({
     // stores telemetry, evals, ... into memory storage, if it needs to persist, change to file:../mastra.db
     url: ":memory:",
