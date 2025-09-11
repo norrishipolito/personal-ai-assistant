@@ -7,7 +7,7 @@ import { readFileSync } from "fs";
 import { join } from "path";
 
 // Load the learner profile template
-const learnerTemplatePath = join(__dirname, "../../memory-templates/learner-profile-template.md");
+const learnerTemplatePath = join(__dirname, "../../src/mastra/memory-templates/learner-profile-template.md");
 const learnerProfileTemplate = readFileSync(learnerTemplatePath, "utf-8");
 
 // Create a specialized memory configuration for the learning assistant
