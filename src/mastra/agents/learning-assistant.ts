@@ -12,33 +12,33 @@ const learnerProfileTemplate = readFileSync(learnerTemplatePath, "utf-8");
 
 // Create a specialized memory configuration for the learning assistant
 const learningMemory = new Memory({
-    storage: new LibSQLStore({
-        url: "file:../../../memory.db", // relative path from the output folder
-    }),
-    vector: new LibSQLVector({
-        connectionUrl: "file:../../../vector.db", // Vector database for semantic search
-    }),
-    embedder: google.textEmbedding("text-embedding-004"),
-    options: {
-        lastMessages: 20,
-        semanticRecall: {
-            topK: 3,
-            messageRange: {
-                before: 2,
-                after: 1,
-            },
-        },
-        workingMemory: {
-            enabled: true,
-            template: learnerProfileTemplate,
-        },
+  storage: new LibSQLStore({
+    url: "file:../../../memory.db", // relative path from the output folder
+  }),
+  vector: new LibSQLVector({
+    connectionUrl: "file:../../../vector.db", // Vector database for semantic search
+  }),
+  embedder: google.textEmbedding("text-embedding-004"),
+  options: {
+    lastMessages: 20,
+    semanticRecall: {
+      topK: 3,
+      messageRange: {
+        before: 2,
+        after: 1,
+      },
     },
+    workingMemory: {
+      enabled: true,
+      template: learnerProfileTemplate,
+    },
+  },
 });
 
 // Create the learning assistant agent
 export const learningAssistantAgent = new Agent({
-    name: "Learning Assistant",
-    instructions: `
+  name: "Learning Assistant",
+  instructions: `
     You are a personal learning assistant that helps users learn new skills and tracks their progress.
 
     ## Your Capabilities
@@ -62,6 +62,6 @@ export const learningAssistantAgent = new Agent({
     Always be encouraging and supportive. Focus on building the user's confidence
     and celebrating their progress.
   `,
-    model: google("gemini-2.0-flash"),
-    memory: learningMemory,
+  model: google("gemini-2.0-flash"),
+  memory: learningMemory,
 });
